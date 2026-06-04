@@ -6,7 +6,7 @@ from pathlib import Path
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="tts-cli",
-        description="Text-to-speech CLI with voice cloning (IndexTTS2 / F5-TTS).",
+        description="Text-to-speech CLI with voice cloning (F5-TTS / IndexTTS2 / CosyVoice2).",
     )
     text_group = p.add_argument_group("text input (choose one)")
     text_group.add_argument("--text", metavar="TEXT", help="Text to synthesize")
@@ -15,8 +15,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--voice-sample", required=True, metavar="PATH",
                    help="Reference audio file for voice cloning")
     p.add_argument("--emo-prompt", metavar="PATH",
-                   help="Optional emotion audio prompt file")
-    p.add_argument("--engine", required=True, choices=["indextts2", "f5tts"],
+                   help="Optional emotion audio prompt file (F5-TTS / IndexTTS2 only)")
+    p.add_argument("--instruct", metavar="TEXT",
+                   help="Optional natural-language style/emotion instruction (CosyVoice2 only)")
+    p.add_argument("--engine", required=True, choices=["indextts2", "f5tts", "cosyvoice2"],
                    help="TTS engine to use")
     p.add_argument("--output", default="output.wav", metavar="PATH",
                    help="Output audio file path (default: output.wav)")

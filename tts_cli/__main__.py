@@ -15,6 +15,18 @@ def main():
     text = resolve_text(args)
     validate(args, text)
 
+    # Cross-parameter warnings (before engine load)
+    if args.engine == "cosyvoice2" and args.emo_prompt:
+        print(
+            "warning: --emo-prompt is not supported by cosyvoice2 and will be ignored",
+            file=sys.stderr,
+        )
+    if args.engine != "cosyvoice2" and args.instruct:
+        print(
+            f"warning: --instruct is not supported by {args.engine} and will be ignored",
+            file=sys.stderr,
+        )
+
     engine = get_engine(args.engine)
 
     # Determine actual synthesis output path (always WAV at this stage)
@@ -30,7 +42,7 @@ def main():
     )
 
     t0 = time.monotonic()
-    engine.synthesize(text, args.voice_sample, args.emo_prompt, wav_path)
+    engine.synthesize(text, args.voice_sample, args.emo_prompt, wav_path, instruct=args.instruct)
     elapsed = time.monotonic() - t0
 
     maybe_convert(wav_path, args.output, args.fmt)
