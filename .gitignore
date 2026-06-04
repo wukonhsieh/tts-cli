@@ -8,5 +8,7 @@ build/
 .pytest_cache/
 .venv/
 venv/
-*.wav
 *.mp3
+# Exclude generated audio output, but keep sample reference audio
+output*.wav
+samples/output*.wav
