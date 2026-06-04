@@ -1,0 +1,29 @@
+# CosyVoice2 is NOT available as a pip package.
+# Install by cloning the repository and setting up the environment:
+#
+#   git clone --recursive https://github.com/FunAudioLLM/CosyVoice.git
+#   cd CosyVoice
+#   conda create -n cosyvoice -y python=3.10
+#   conda activate cosyvoice
+#   pip install -r requirements.txt
+#
+# Download the pretrained model (requires ModelScope or HuggingFace SDK):
+#
+#   # Option A: ModelScope
+#   python -c "from modelscope import snapshot_download; snapshot_download('iic/CosyVoice2-0.5B', local_dir='pretrained_models/CosyVoice2-0.5B')"
+#
+#   # Option B: HuggingFace
+#   python -c "from huggingface_hub import snapshot_download; snapshot_download('FunAudioLLM/CosyVoice2-0.5B', local_dir='pretrained_models/CosyVoice2-0.5B')"
+#
+# Set PYTHONPATH so tts-cli can find the cosyvoice module:
+#
+#   export PYTHONPATH=/path/to/CosyVoice:$PYTHONPATH
+#
+# Optionally set the model directory (default: pretrained_models/CosyVoice2-0.5B):
+#
+#   export COSYVOICE_MODEL_DIR=/path/to/pretrained_models/CosyVoice2-0.5B
+#
+# Runtime dependencies (installed via CosyVoice's requirements.txt):
+#   torch
+#   torchaudio
+#   (and other CosyVoice dependencies)
