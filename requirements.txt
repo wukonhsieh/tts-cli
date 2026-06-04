@@ -1,0 +1,2 @@
+# optional: pydub (needed only for --format mp3; also requires ffmpeg)
+# pydub
