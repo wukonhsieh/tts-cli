@@ -1,5 +1,11 @@
+import sys
+import tempfile
+import time
+from pathlib import Path
+
 from tts_cli.cli import build_parser, resolve_text, validate
 from tts_cli.engines import get_engine
+from tts_cli.output import maybe_convert
 
 
 def main():
@@ -10,7 +16,26 @@ def main():
     validate(args, text)
 
     engine = get_engine(args.engine)
-    engine.synthesize(text, args.voice_sample, args.emo_prompt, args.output)
+
+    # Determine actual synthesis output path (always WAV at this stage)
+    if args.fmt == "mp3":
+        tmp_fd, wav_path = tempfile.mkstemp(suffix=".wav")
+        import os; os.close(tmp_fd)
+    else:
+        wav_path = args.output
+
+    print(
+        f"[tts-cli] engine={args.engine} text_len={len(text)} output={args.output}",
+        file=sys.stderr,
+    )
+
+    t0 = time.monotonic()
+    engine.synthesize(text, args.voice_sample, args.emo_prompt, wav_path)
+    elapsed = time.monotonic() - t0
+
+    maybe_convert(wav_path, args.output, args.fmt)
+
+    print(f"[tts-cli] done in {elapsed:.2f}s → {args.output}", file=sys.stderr)
 
 
 if __name__ == "__main__":

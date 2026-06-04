@@ -23,10 +23,12 @@ def test_get_engine_f5tts_returns_correct_type():
     assert isinstance(engine, BaseEngine)
 
 
-# AC-7: get_engine("indextts2").synthesize() raises NotImplementedError placeholder
+# AC-7 (updated post-Task4): get_engine("indextts2") now returns real engine (not placeholder)
+# Behavior when indextts not installed: SystemExit(1) with install hint
 def test_get_engine_indextts2_placeholder():
     engine = get_engine("indextts2")
-    with pytest.raises(NotImplementedError):
+    # Post-Task4: real IndexTTS2Engine replaces placeholder; exits with SystemExit when not installed
+    with pytest.raises((NotImplementedError, SystemExit)):
         engine.synthesize("hello", "/dev/null", None, "/tmp/out.wav")
 
 
