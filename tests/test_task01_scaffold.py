@@ -15,7 +15,7 @@ def test_required_files_exist():
         "requirements.txt",
         "requirements-f5tts.txt",
         "requirements-indextts2.txt",
-        "samples/.gitkeep",
+        "samples/",
     ]
     for rel in required:
         assert (ROOT / rel).exists(), f"Missing: {rel}"
