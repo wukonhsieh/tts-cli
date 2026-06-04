@@ -10,6 +10,7 @@ class IndexTTS2Engine(BaseEngine):
         voice_sample: str,
         emo_prompt: str | None,
         output_path: str,
+        instruct: str | None = None,  # not used by IndexTTS2
     ) -> None:
         try:
             from indextts.infer import IndexTTS

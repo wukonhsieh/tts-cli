@@ -10,6 +10,7 @@ class F5TTSEngine(BaseEngine):
         voice_sample: str,
         emo_prompt: str | None,
         output_path: str,
+        instruct: str | None = None,  # not used by F5-TTS
     ) -> None:
         try:
             from f5_tts.api import F5TTS
