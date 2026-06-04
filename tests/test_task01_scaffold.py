@@ -38,18 +38,18 @@ def test_tts_cli_package_importable():
 
 def test_tts_cli_command_runs():
     result = subprocess.run(
-        ["tts-cli"],
+        ["tts-cli", "--help"],
         capture_output=True,
         text=True,
     )
-    assert result.returncode == 0, f"tts-cli exited with {result.returncode}"
-    assert result.stdout.strip(), "tts-cli produced no stdout output"
+    assert result.returncode == 0, f"tts-cli --help exited with {result.returncode}"
+    assert result.stdout.strip(), "tts-cli --help produced no stdout output"
 
 
 def test_python_m_tts_cli_matches_command():
-    cmd_result = subprocess.run(["tts-cli"], capture_output=True, text=True)
+    cmd_result = subprocess.run(["tts-cli", "--help"], capture_output=True, text=True)
     mod_result = subprocess.run(
-        [sys.executable, "-m", "tts_cli"], capture_output=True, text=True
+        [sys.executable, "-m", "tts_cli", "--help"], capture_output=True, text=True
     )
     assert mod_result.returncode == 0
     assert mod_result.stdout == cmd_result.stdout

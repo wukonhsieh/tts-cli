@@ -1,5 +1,5 @@
-import sys
 from tts_cli.cli import build_parser, resolve_text, validate
+from tts_cli.engines import get_engine
 
 
 def main():
@@ -9,8 +9,8 @@ def main():
     text = resolve_text(args)
     validate(args, text)
 
-    # ENGINE_CALL — replaced by Task 3 / Task 4
-    raise NotImplementedError(f"engine not yet implemented: {args.engine}")
+    engine = get_engine(args.engine)
+    engine.synthesize(text, args.voice_sample, args.emo_prompt, args.output)
 
 
 if __name__ == "__main__":
